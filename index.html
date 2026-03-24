@@ -171,20 +171,21 @@
 
     .hero-image {
       flex: 1;
-      background: linear-gradient(145deg, #ffddb0, #ffcf97);
       border-radius: 48px;
-      min-height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+      min-height: 320px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
     }
 
-    .hero-image span {
-      font-size: 6rem;
-      font-weight: 800;
-      color: #b2490c;
-      opacity: 0.8;
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.02);
     }
 
     /* section spacing */
@@ -211,18 +212,19 @@
     /* programs grid */
     .programs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 32px;
       margin-top: 16px;
     }
 
     .program-card {
       background: white;
-      padding: 28px 20px;
+      padding: 28px 24px;
       border-radius: 32px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0,0,0,0.05);
       transition: all 0.25s;
       border: 1px solid #f2eadf;
+      text-align: center;
     }
 
     .program-card:hover {
@@ -231,9 +233,12 @@
       box-shadow: 0 20px 25px -12px rgba(230,126,34,0.12);
     }
 
-    .program-icon {
-      font-size: 2.4rem;
-      margin-bottom: 16px;
+    .program-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-bottom: 20px;
     }
 
     .program-card h3 {
@@ -246,36 +251,37 @@
       color: #4b6b66;
     }
 
-    /* team grid */
+    /* team grid with photos */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
       margin-top: 20px;
     }
 
     .team-member {
       text-align: center;
       background: white;
-      padding: 28px 16px;
+      padding: 28px 20px;
       border-radius: 48px;
       transition: 0.2s;
       border: 1px solid #f3ecdf;
     }
 
-    .avatar {
-      width: 100px;
-      height: 100px;
-      background: #ffddb5;
-      border-radius: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    .team-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
       margin: 0 auto 20px;
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: #b6490c;
-      box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+      display: block;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 3px solid #e67e22;
     }
 
     .team-member h4 {
@@ -289,16 +295,45 @@
       margin-top: 6px;
     }
 
+    /* about section with image */
+    .about-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .about-text {
+      flex: 1.2;
+    }
+    .about-image {
+      flex: 0.9;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* donation box */
     .donation-box {
       background: white;
       border-radius: 48px;
-      padding: 40px 36px;
+      padding: 48px 40px;
       box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
       border: 1px solid #efe3d3;
-      max-width: 700px;
+      max-width: 750px;
       margin: 0 auto;
       text-align: center;
+    }
+
+    .donation-icon {
+      width: 70px;
+      margin-bottom: 16px;
     }
 
     .amount-buttons {
@@ -356,15 +391,15 @@
       width: 80%;
     }
 
-    /* get involved 2col */
+    /* get involved with image */
     .involve-flex {
       display: flex;
       flex-wrap: wrap;
-      gap: 40px;
+      gap: 48px;
       align-items: center;
       background: #faf6ef;
       border-radius: 48px;
-      padding: 48px 40px;
+      padding: 48px 44px;
     }
 
     .involve-list {
@@ -382,6 +417,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .involve-image {
+      flex: 0.9;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+    .involve-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
     }
 
     .contact-details {
@@ -434,7 +482,7 @@
     </div>
   </div>
 
-  <!-- Hero Section with main title + slogan -->
+  <!-- Hero Section with image -->
   <div class="hero">
     <div class="hero-content">
       <div class="hero-badge">✨ Empowering the next generation</div>
@@ -443,53 +491,98 @@
       <a href="#involve" class="btn-primary" style="padding: 14px 32px; font-size:1rem;">➡ Join the Movement</a>
     </div>
     <div class="hero-image">
-      <span>🇿🇦🚀</span>
+      <img src="https://images.unsplash.com/photo-1523800503107-5bc3ba2a6f81?w=600&h=450&fit=crop" alt="Empowered African youth" loading="lazy">
     </div>
   </div>
 
-  <!-- About Us Section -->
+  <!-- About Us Section with Image -->
   <section id="about">
-    <div style="max-width: 900px;">
-      <span class="hero-badge" style="background:#e8dfd1;">Who we are</span>
-      <h2 class="section-title">About Us</h2>
-      <p style="font-size:1.2rem; margin-bottom: 32px;"><strong>Empower Youth Africa</strong> is a youth-focused organization that supports young people across Africa by equipping them with the knowledge, skills, and mentorship they need to succeed.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px;">
-        <div style="flex:1">
-          <h3 style="font-size: 1.6rem; color:#e67e22;">🎯 Our Mission</h3>
-          <p style="margin-top: 12px;">To empower African youth through education, mentorship, and entrepreneurship opportunities.</p>
+    <div class="about-flex">
+      <div class="about-text">
+        <span class="hero-badge" style="background:#e8dfd1;">Who we are</span>
+        <h2 class="section-title">About Us</h2>
+        <p style="font-size:1.15rem; margin-bottom: 24px;"><strong>Empower Youth Africa</strong> is a youth-focused organization that supports young people across Africa by equipping them with the knowledge, skills, and mentorship they need to succeed.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0;">
+          <div style="flex:1">
+            <h3 style="font-size: 1.5rem; color:#e67e22;">🎯 Our Mission</h3>
+            <p>To empower African youth through education, mentorship, and entrepreneurship opportunities.</p>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-size: 1.5rem; color:#e67e22;">🌍 Our Vision</h3>
+            <p>An Africa where every young person has the opportunity to achieve their dreams.</p>
+          </div>
         </div>
-        <div style="flex:1">
-          <h3 style="font-size: 1.6rem; color:#e67e22;">🌍 Our Vision</h3>
-          <p style="margin-top: 12px;">An Africa where every young person has the opportunity to achieve their dreams.</p>
-        </div>
+        <p style="margin-top: 20px; background: #f5ede2; padding: 18px 24px; border-radius: 28px;">We donate necessities, connect individuals with higher learning institutions, help secure jobs & work experience — all to help them wake up to a brighter future.</p>
       </div>
-      <p style="margin-top: 40px; background: #f5ede2; padding: 20px 24px; border-radius: 28px;">We donate necessities, connect individuals with higher learning institutions, help secure jobs & work experience — all to help them wake up to a brighter future.</p>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=500&h=400&fit=crop" alt="African youth community" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <!-- Programs Section -->
+  <!-- Programs Section with Icons / Images -->
   <section id="programs">
     <h2 class="section-title">Our Programs</h2>
     <p class="section-sub">Real impact, hands-on support to unlock the potential of young Africans.</p>
     <div class="programs-grid">
-      <div class="program-card"><div class="program-icon">📊</div><h3>Entrepreneurship Training</h3><p>Helping youth start and manage sustainable businesses, access micro-grants and build financial literacy.</p></div>
-      <div class="program-card"><div class="program-icon">💻</div><h3>Skills Development</h3><p>Leadership, communication, digital skills & tech training to thrive in modern economies.</p></div>
-      <div class="program-card"><div class="program-icon">🤝</div><h3>Mentorship Programs</h3><p>Connecting youth with experienced professionals across industries for 1-on-1 guidance.</p></div>
-      <div class="program-card"><div class="program-icon">🌐</div><h3>Networking Opportunities</h3><p>Building powerful connections for career growth, internships and job placements.</p></div>
+      <div class="program-card">
+        <img class="program-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=100&h=100&fit=crop" alt="Entrepreneurship">
+        <h3>📊 Entrepreneurship Training</h3>
+        <p>Helping youth start and manage sustainable businesses, access micro-grants and build financial literacy.</p>
+      </div>
+      <div class="program-card">
+        <img class="program-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=100&h=100&fit=crop" alt="Skills development">
+        <h3>💻 Skills Development</h3>
+        <p>Leadership, communication, digital skills & tech training to thrive in modern economies.</p>
+      </div>
+      <div class="program-card">
+        <img class="program-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&h=100&fit=crop" alt="Mentorship">
+        <h3>🤝 Mentorship Programs</h3>
+        <p>Connecting youth with experienced professionals across industries for 1-on-1 guidance.</p>
+      </div>
+      <div class="program-card">
+        <img class="program-img" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=100&h=100&fit=crop" alt="Networking">
+        <h3>🌐 Networking Opportunities</h3>
+        <p>Building powerful connections for career growth, internships and job placements.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Team Section -->
+  <!-- Team Section with Profile Photos (diverse avatars) -->
   <section id="team">
     <h2 class="section-title">Our Team</h2>
     <p class="section-sub">Driven by passion, united by purpose — the faces behind Empower Youth Africa.</p>
     <div class="team-grid">
-      <div class="team-member"><div class="avatar">FZ</div><h4>Faiza</h4><p>CEO</p></div>
-      <div class="team-member"><div class="avatar">ML</div><h4>Milla</h4><p>Operations Coordinator</p></div>
-      <div class="team-member"><div class="avatar">DB</div><h4>Darby</h4><p>Communications & Outreach</p></div>
-      <div class="team-member"><div class="avatar">SR</div><h4>Samra</h4><p>Program Development</p></div>
-      <div class="team-member"><div class="avatar">IN</div><h4>Intisar</h4><p>Project Planning</p></div>
-      <div class="team-member"><div class="avatar">RH</div><h4>Rahma</h4><p>Partnerships & Engagement</p></div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Faiza">
+        <h4>Faiza</h4>
+        <p>CEO</p>
+      </div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Milla">
+        <h4>Milla</h4>
+        <p>Operations Coordinator</p>
+      </div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Darby">
+        <h4>Darby</h4>
+        <p>Communications & Outreach</p>
+      </div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/women/90.jpg" alt="Samra">
+        <h4>Samra</h4>
+        <p>Program Development</p>
+      </div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/women/52.jpg" alt="Intisar">
+        <h4>Intisar</h4>
+        <p>Project Planning</p>
+      </div>
+      <div class="team-member">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Rahma">
+        <h4>Rahma</h4>
+        <p>Partnerships & Engagement</p>
+      </div>
     </div>
     <p style="text-align: center; margin-top: 36px; font-style: italic;">💙 Together we fuel Africa’s youth revolution</p>
   </section>
@@ -497,7 +590,7 @@
   <!-- Donation Page (Important) -->
   <section id="donate">
     <div class="donation-box">
-      <span style="font-size: 3rem;">💛</span>
+      <img class="donation-icon" src="https://cdn-icons-png.flaticon.com/512/2589/2589175.png" alt="heart donation" style="width: 64px; margin:0 auto 10px;">
       <h2 class="section-title" style="margin-bottom: 8px;">Support Youth Empowerment</h2>
       <p style="font-size: 1rem; margin-bottom: 24px;">Your support helps us provide training, mentorship, and opportunities to young Africans.</p>
       <p style="font-weight: 500;"><strong>Every donation helps empower young people and create opportunities for a better future.</strong></p>
@@ -514,7 +607,7 @@
     </div>
   </section>
 
-  <!-- Get Involved + Volunteer / Mentor / Partner -->
+  <!-- Get Involved + image -->
   <section id="involve">
     <div class="involve-flex">
       <div class="involve-list">
@@ -528,19 +621,24 @@
         </ul>
         <a href="#" id="partnerBtn" class="btn-primary" style="margin-top: 12px; display: inline-block;">➡ Become a Partner</a>
       </div>
-      <div class="contact-details" id="contact">
-        <h3 style="font-size: 1.6rem; font-weight: 700;">📞 Contact Us</h3>
-        <p style="margin: 16px 0 8px;"><strong>Email:</strong> info@empoweryouthafrica.org</p>
-        <p><strong>Phone:</strong> +254 714563603</p>
-        <div style="margin: 28px 0 12px;">
+      <div class="involve-image">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4b?w=500&h=380&fit=crop" alt="Volunteers helping youth" loading="lazy">
+      </div>
+    </div>
+    <div style="margin-top: 48px;" id="contact">
+      <div class="contact-details" style="max-width: 700px; margin: 0 auto;">
+        <h3 style="font-size: 1.8rem; font-weight: 700; text-align: center;">📞 Contact Us</h3>
+        <p style="margin: 20px 0 8px; text-align: center;"><strong>Email:</strong> info@empoweryouthafrica.org</p>
+        <p style="text-align: center;"><strong>Phone:</strong> +254 714563603</p>
+        <div style="margin: 28px 0 12px; text-align: center;">
           <p style="font-weight: 700;">Follow us:</p>
-          <div style="display: flex; gap: 24px; margin-top: 12px; font-size: 1.2rem;">
+          <div style="display: flex; gap: 28px; justify-content: center; margin-top: 12px; font-size: 1.1rem;">
             <a href="#" style="text-decoration: none; color:#e67e22;">📷 Instagram</a>
             <a href="#" style="text-decoration: none; color:#e67e22;">📘 Facebook</a>
             <a href="#" style="text-decoration: none; color:#e67e22;">🔗 LinkedIn</a>
           </div>
         </div>
-        <p style="margin-top: 24px; background: #f7efe5; padding: 12px; border-radius: 24px; text-align: center;">📍 Nairobi, Kenya — Operating across Africa</p>
+        <p style="margin-top: 24px; background: #f7efe5; padding: 14px; border-radius: 28px; text-align: center;">📍 Nairobi, Kenya — Operating across Africa</p>
       </div>
     </div>
   </section>
@@ -555,7 +653,7 @@
   // Interactive donation handling
   const amountBtns = document.querySelectorAll('.amount-btn');
   const customInput = document.getElementById('customAmountInput');
-  let selectedAmount = 10; // default $10
+  let selectedAmount = 10;
 
   function updateActiveButton(amountValue) {
     amountBtns.forEach(btn => {
@@ -581,10 +679,8 @@
     const customVal = parseFloat(e.target.value);
     if (!isNaN(customVal) && customVal > 0) {
       selectedAmount = customVal;
-      // remove active styling from preset buttons
       amountBtns.forEach(btn => btn.classList.remove('active'));
     } else if (e.target.value === '') {
-      // revert to last selected preset? but we keep default active $10 style
       selectedAmount = 10;
       updateActiveButton(10);
     }
@@ -599,11 +695,9 @@
       }
       if (!amount || amount <= 0) amount = 10;
       alert(`💚 Thank you for your generosity! You are donating $${amount} to Empower Youth Africa. Every contribution builds brighter futures.`);
-      // In a real scenario, you'd redirect to a payment gateway.
     });
   }
 
-  // Join movement / partner interactive alerts (demo)
   const joinBtn = document.getElementById('joinMovementBtn');
   if (joinBtn) {
     joinBtn.addEventListener('click', (e) => {
@@ -618,7 +712,7 @@
       alert("🤝 Partnership inquiry: Please email partnerships@empoweryouthafrica.org or call +254 714563603. Let's create impact together!");
     });
   }
-  // smooth scrolling for nav links
+  // smooth scrolling
   document.querySelectorAll('.nav-links a, .hero-content .btn-primary').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const hash = this.getAttribute('href');
@@ -632,18 +726,16 @@
       }
     });
   });
-  // hero inner join movement already smooth
-  const heroJoinBtn = document.querySelector('.hero-content .btn-primary');
-  if (heroJoinBtn && heroJoinBtn.getAttribute('href') === '#involve') {
-    heroJoinBtn.addEventListener('click', (e) => {
+  const heroJoin = document.querySelector('.hero-content .btn-primary');
+  if (heroJoin && heroJoin.getAttribute('href') === '#involve') {
+    heroJoin.addEventListener('click', (e) => {
       e.preventDefault();
       document.getElementById('involve').scrollIntoView({ behavior: 'smooth' });
     });
   }
-  // Also ensure any "Join the Movement" from nav goes to involve section
-  const navJoin = document.getElementById('joinMovementBtn');
-  if (navJoin) {
-    navJoin.addEventListener('click', (e) => {
+  const navJoinBtn = document.getElementById('joinMovementBtn');
+  if (navJoinBtn) {
+    navJoinBtn.addEventListener('click', (e) => {
       e.preventDefault();
       document.getElementById('involve').scrollIntoView({ behavior: 'smooth' });
     });
