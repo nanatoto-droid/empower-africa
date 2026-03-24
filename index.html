@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Empower Youth Africa | Unlocking Potential</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1e2a2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      gap: 20px;
+      border-bottom: 1px solid #e9e2d4;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: #e67e22;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 6px 12px rgba(230,126,34,0.2);
+    }
+
+    .logo-text h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #c23b0e;
+    }
+
+    .logo-text span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5a6e6b;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c423f;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #e67e22;
+    }
+
+    .btn-primary {
+      background: #e67e22;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary:hover {
+      background: #cf711f;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e67e22;
+      color: #e67e22;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: #e67e22;
+      color: white;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 60px 0 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: #f0e3d0;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #c5540c;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: #1e2a2f;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #3e5a56;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: linear-gradient(145deg, #ffddb0, #ffcf97);
+      border-radius: 48px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+
+    .hero-image span {
+      font-size: 6rem;
+      font-weight: 800;
+      color: #b2490c;
+      opacity: 0.8;
+    }
+
+    /* section spacing */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid #eee7dd;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+      color: #1e2a2f;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: #5d7a75;
+      margin-bottom: 48px;
+      max-width: 680px;
+    }
+
+    /* programs grid */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 16px;
+    }
+
+    .program-card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 32px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0,0,0,0.05);
+      transition: all 0.25s;
+      border: 1px solid #f2eadf;
+    }
+
+    .program-card:hover {
+      transform: translateY(-6px);
+      border-color: #e67e2240;
+      box-shadow: 0 20px 25px -12px rgba(230,126,34,0.12);
+    }
+
+    .program-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .program-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .program-card p {
+      color: #4b6b66;
+    }
+
+    /* team grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 36px;
+      margin-top: 20px;
+    }
+
+    .team-member {
+      text-align: center;
+      background: white;
+      padding: 28px 16px;
+      border-radius: 48px;
+      transition: 0.2s;
+      border: 1px solid #f3ecdf;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: #ffddb5;
+      border-radius: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #b6490c;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+    }
+
+    .team-member h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .team-member p {
+      color: #e67e22;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    /* donation box */
+    .donation-box {
+      background: white;
+      border-radius: 48px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #efe3d3;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .amount-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px 0 24px;
+    }
+
+    .amount-btn {
+      background: #f7f1e8;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      color: #2c423f;
+    }
+
+    .amount-btn.active {
+      background: #e67e22;
+      color: white;
+      box-shadow: 0 4px 12px rgba(230,126,34,0.3);
+    }
+
+    .custom-amount {
+      margin: 20px auto 24px;
+      max-width: 260px;
+    }
+
+    .custom-amount input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 80px;
+      border: 1px solid #ddd0be;
+      font-size: 1rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .donate-now-btn {
+      background: #e67e22;
+      border: none;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 80%;
+    }
+
+    /* get involved 2col */
+    .involve-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      background: #faf6ef;
+      border-radius: 48px;
+      padding: 48px 40px;
+    }
+
+    .involve-list {
+      flex: 1;
+    }
+
+    .involve-list ul {
+      list-style: none;
+      margin: 24px 0;
+    }
+
+    .involve-list li {
+      margin: 16px 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-details {
+      background: white;
+      padding: 32px;
+      border-radius: 32px;
+      flex: 1;
+    }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: #5e7d78;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <div class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">EYA</div>
+      <div class="logo-text">
+        <h1>Empower Youth Africa</h1>
+        <span>Unlocking Potential. Creating Opportunities.</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#team">Team</a>
+      <a href="#donate">Donate</a>
+      <a href="#involve">Get Involved</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="joinMovementBtn" class="btn-primary">➡ Join the Movement</a>
+    </div>
+  </div>
+
+  <!-- Hero Section with main title + slogan -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Empowering the next generation</div>
+      <h1>Empower the Youth.<br>Transform Africa.</h1>
+      <p>Empower Youth Africa is an organization dedicated to empowering young Africans by providing skills training, mentorship, and opportunities that help them build successful futures.</p>
+      <a href="#involve" class="btn-primary" style="padding: 14px 32px; font-size:1rem;">➡ Join the Movement</a>
+    </div>
+    <div class="hero-image">
+      <span>🇿🇦🚀</span>
+    </div>
+  </div>
+
+  <!-- About Us Section -->
+  <section id="about">
+    <div style="max-width: 900px;">
+      <span class="hero-badge" style="background:#e8dfd1;">Who we are</span>
+      <h2 class="section-title">About Us</h2>
+      <p style="font-size:1.2rem; margin-bottom: 32px;"><strong>Empower Youth Africa</strong> is a youth-focused organization that supports young people across Africa by equipping them with the knowledge, skills, and mentorship they need to succeed.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px;">
+        <div style="flex:1">
+          <h3 style="font-size: 1.6rem; color:#e67e22;">🎯 Our Mission</h3>
+          <p style="margin-top: 12px;">To empower African youth through education, mentorship, and entrepreneurship opportunities.</p>
+        </div>
+        <div style="flex:1">
+          <h3 style="font-size: 1.6rem; color:#e67e22;">🌍 Our Vision</h3>
+          <p style="margin-top: 12px;">An Africa where every young person has the opportunity to achieve their dreams.</p>
+        </div>
+      </div>
+      <p style="margin-top: 40px; background: #f5ede2; padding: 20px 24px; border-radius: 28px;">We donate necessities, connect individuals with higher learning institutions, help secure jobs & work experience — all to help them wake up to a brighter future.</p>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs">
+    <h2 class="section-title">Our Programs</h2>
+    <p class="section-sub">Real impact, hands-on support to unlock the potential of young Africans.</p>
+    <div class="programs-grid">
+      <div class="program-card"><div class="program-icon">📊</div><h3>Entrepreneurship Training</h3><p>Helping youth start and manage sustainable businesses, access micro-grants and build financial literacy.</p></div>
+      <div class="program-card"><div class="program-icon">💻</div><h3>Skills Development</h3><p>Leadership, communication, digital skills & tech training to thrive in modern economies.</p></div>
+      <div class="program-card"><div class="program-icon">🤝</div><h3>Mentorship Programs</h3><p>Connecting youth with experienced professionals across industries for 1-on-1 guidance.</p></div>
+      <div class="program-card"><div class="program-icon">🌐</div><h3>Networking Opportunities</h3><p>Building powerful connections for career growth, internships and job placements.</p></div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team">
+    <h2 class="section-title">Our Team</h2>
+    <p class="section-sub">Driven by passion, united by purpose — the faces behind Empower Youth Africa.</p>
+    <div class="team-grid">
+      <div class="team-member"><div class="avatar">FZ</div><h4>Faiza</h4><p>CEO</p></div>
+      <div class="team-member"><div class="avatar">ML</div><h4>Milla</h4><p>Operations Coordinator</p></div>
+      <div class="team-member"><div class="avatar">DB</div><h4>Darby</h4><p>Communications & Outreach</p></div>
+      <div class="team-member"><div class="avatar">SR</div><h4>Samra</h4><p>Program Development</p></div>
+      <div class="team-member"><div class="avatar">IN</div><h4>Intisar</h4><p>Project Planning</p></div>
+      <div class="team-member"><div class="avatar">RH</div><h4>Rahma</h4><p>Partnerships & Engagement</p></div>
+    </div>
+    <p style="text-align: center; margin-top: 36px; font-style: italic;">💙 Together we fuel Africa’s youth revolution</p>
+  </section>
+
+  <!-- Donation Page (Important) -->
+  <section id="donate">
+    <div class="donation-box">
+      <span style="font-size: 3rem;">💛</span>
+      <h2 class="section-title" style="margin-bottom: 8px;">Support Youth Empowerment</h2>
+      <p style="font-size: 1rem; margin-bottom: 24px;">Your support helps us provide training, mentorship, and opportunities to young Africans.</p>
+      <p style="font-weight: 500;"><strong>Every donation helps empower young people and create opportunities for a better future.</strong></p>
+      <div class="amount-buttons" id="amountButtons">
+        <button data-amount="5" class="amount-btn">$5</button>
+        <button data-amount="10" class="amount-btn active">$10</button>
+        <button data-amount="20" class="amount-btn">$20</button>
+      </div>
+      <div class="custom-amount">
+        <input type="number" id="customAmountInput" placeholder="Custom amount USD" min="1" step="1">
+      </div>
+      <button id="donateNowAction" class="donate-now-btn">➡ Donate Now</button>
+      <p style="margin-top: 28px; font-size: 0.8rem;">🔒 Secure donation • 100% goes to youth programs</p>
+    </div>
+  </section>
+
+  <!-- Get Involved + Volunteer / Mentor / Partner -->
+  <section id="involve">
+    <div class="involve-flex">
+      <div class="involve-list">
+        <h2 class="section-title" style="margin-bottom: 8px;">Get Involved</h2>
+        <p style="margin-bottom: 24px;">Be part of the movement. Your time, expertise, or partnership can change lives.</p>
+        <ul>
+          <li>✨ Volunteer with us — on-ground or remote</li>
+          <li>🧭 Become a mentor — guide a young leader</li>
+          <li>🤝 Partner with our organization — corporate & community alliances</li>
+          <li>📚 Support youth programs — sponsor a training cohort</li>
+        </ul>
+        <a href="#" id="partnerBtn" class="btn-primary" style="margin-top: 12px; display: inline-block;">➡ Become a Partner</a>
+      </div>
+      <div class="contact-details" id="contact">
+        <h3 style="font-size: 1.6rem; font-weight: 700;">📞 Contact Us</h3>
+        <p style="margin: 16px 0 8px;"><strong>Email:</strong> info@empoweryouthafrica.org</p>
+        <p><strong>Phone:</strong> +254 714563603</p>
+        <div style="margin: 28px 0 12px;">
+          <p style="font-weight: 700;">Follow us:</p>
+          <div style="display: flex; gap: 24px; margin-top: 12px; font-size: 1.2rem;">
+            <a href="#" style="text-decoration: none; color:#e67e22;">📷 Instagram</a>
+            <a href="#" style="text-decoration: none; color:#e67e22;">📘 Facebook</a>
+            <a href="#" style="text-decoration: none; color:#e67e22;">🔗 LinkedIn</a>
+          </div>
+        </div>
+        <p style="margin-top: 24px; background: #f7efe5; padding: 12px; border-radius: 24px; text-align: center;">📍 Nairobi, Kenya — Operating across Africa</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Empower Youth Africa — Unlocking Potential. Creating Opportunities. Building the Future.</p>
+    <p style="margin-top: 12px;">Empower the Youth. Transform Africa. 🌍</p>
+  </footer>
+</div>
+
+<script>
+  // Interactive donation handling
+  const amountBtns = document.querySelectorAll('.amount-btn');
+  const customInput = document.getElementById('customAmountInput');
+  let selectedAmount = 10; // default $10
+
+  function updateActiveButton(amountValue) {
+    amountBtns.forEach(btn => {
+      const btnVal = parseInt(btn.getAttribute('data-amount'), 10);
+      if (btnVal === amountValue) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  amountBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = parseInt(btn.getAttribute('data-amount'), 10);
+      selectedAmount = val;
+      updateActiveButton(val);
+      if (customInput) customInput.value = '';
+    });
+  });
+
+  customInput.addEventListener('input', (e) => {
+    const customVal = parseFloat(e.target.value);
+    if (!isNaN(customVal) && customVal > 0) {
+      selectedAmount = customVal;
+      // remove active styling from preset buttons
+      amountBtns.forEach(btn => btn.classList.remove('active'));
+    } else if (e.target.value === '') {
+      // revert to last selected preset? but we keep default active $10 style
+      selectedAmount = 10;
+      updateActiveButton(10);
+    }
+  });
+
+  const donateBtn = document.getElementById('donateNowAction');
+  if (donateBtn) {
+    donateBtn.addEventListener('click', () => {
+      let amount = selectedAmount;
+      if (customInput.value && parseFloat(customInput.value) > 0) {
+        amount = parseFloat(customInput.value);
+      }
+      if (!amount || amount <= 0) amount = 10;
+      alert(`💚 Thank you for your generosity! You are donating $${amount} to Empower Youth Africa. Every contribution builds brighter futures.`);
+      // In a real scenario, you'd redirect to a payment gateway.
+    });
+  }
+
+  // Join movement / partner interactive alerts (demo)
+  const joinBtn = document.getElementById('joinMovementBtn');
+  if (joinBtn) {
+    joinBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("🚀 Join the Movement! Fill out our volunteer form (coming soon). Together we transform Africa.");
+    });
+  }
+  const partnerBtn = document.getElementById('partnerBtn');
+  if (partnerBtn) {
+    partnerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("🤝 Partnership inquiry: Please email partnerships@empoweryouthafrica.org or call +254 714563603. Let's create impact together!");
+    });
+  }
+  // smooth scrolling for nav links
+  document.querySelectorAll('.nav-links a, .hero-content .btn-primary').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#') && hash.length > 1) {
+        e.preventDefault();
+        const targetId = hash.substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+  // hero inner join movement already smooth
+  const heroJoinBtn = document.querySelector('.hero-content .btn-primary');
+  if (heroJoinBtn && heroJoinBtn.getAttribute('href') === '#involve') {
+    heroJoinBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('involve').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  // Also ensure any "Join the Movement" from nav goes to involve section
+  const navJoin = document.getElementById('joinMovementBtn');
+  if (navJoin) {
+    navJoin.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('involve').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>
+</body>
+</html>
